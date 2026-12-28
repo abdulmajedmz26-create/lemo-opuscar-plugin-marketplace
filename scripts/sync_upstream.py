@@ -30,8 +30,9 @@ def git(repo, *args):
 
 
 def clone_upstream(folder):
-    subprocess.run(["git", "clone", "--quiet", "--filter=blob:none", "--no-checkout", UPSTREAM, str(folder)],
-                   check=True)
+    # no background maintenance: it would still be writing while the temporary folder is deleted
+    subprocess.run(["git", "clone", "--quiet", "--filter=blob:none", "--no-checkout", "-c", "maintenance.auto=false",
+                    "-c", "gc.auto=0", UPSTREAM, str(folder)], check=True)
 
 
 def resolve(repo, ref):
