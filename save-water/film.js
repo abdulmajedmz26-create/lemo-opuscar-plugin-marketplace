@@ -15,7 +15,7 @@ const SUBS = [
   [22.1, 26.6, ['فالقطرةُ التي تحفظها اليوم، حياةٌ لغدٍ.']]];
 const DROPS = []; for (let t = 1; t <= 18; t++) DROPS.push(t);     // the moment each drop lets go
 const FALL = .42;
-window.EV = [...DROPS.map(t => ({ t: t + FALL, type: 'drip' })), { t: 5.4, type: 'pencil' }, { t: 7.9, type: 'pencil' }, { t: 13.2, type: 'pencil' },
+window.EV = [...DROPS.map(t => ({ t: t + FALL, type: 'drip' })), { t: 5.4, type: 'pencil' }, { t: 7.3, type: 'pencil' }, { t: 13.2, type: 'pencil' },
   { t: 18.7, type: 'squeak' }, { t: 21.8, type: 'bloom' }, { t: 25.2, type: 'title' }, ...VO.map(v => ({ t: v[1], type: 'vo', id: v[0] }))];
 
 // ---- camera: centre and zoom ------------------------------------------------
@@ -174,13 +174,13 @@ function leader(P, p) { if (p <= 0) return; withSeed(5, () => drawS(g, mk(P, 3.4
 function notes(t) {
   const o1 = 1 - ss(seg(t, 11.8, 12.6));
   text('قطرة كل ثانية', 1810, 560, 60, { f: 'Ruqaa', p: eio(seg(t, 5.4, 6.5)), a: o1 }); if (o1 > 0) { g.globalAlpha = o1; leader(qcurve(1965, 590, 2108, 655, -18, 14), eio(seg(t, 6.3, 6.9))); g.globalAlpha = 1; }
-  text('أكثر من 11 ألف لتر', 1815, 745, 74, { f: 'Ruqaa', w: 700, c: BLUE_D, p: eio(seg(t, 7.9, 9)), a: o1, op: 1 });
-  text('في السنة', 1815, 845, 60, { f: 'Ruqaa', p: eio(seg(t, 8.8, 9.4)), a: o1 });
+  text('أكثر من 11 ألف لتر', 1815, 745, 74, { f: 'Ruqaa', w: 700, c: BLUE_D, p: eio(seg(t, 7.3, 8.3)), a: o1, op: 1 });
+  text('في السنة', 1815, 845, 60, { f: 'Ruqaa', p: eio(seg(t, 8.1, 8.7)), a: o1 });
   const o2 = 1 - ss(seg(t, 16.8, 17.4));
   text('مياه جوفية', 1650, 1755, 84, { f: 'Ruqaa', w: 700, c: '#1d4660', p: eio(seg(t, 13.2, 14.1)), a: o2, op: 1 });
 }
 function subs(t) {
-  for (const [a, b, L] of SUBS) { if (t < a || t > b) continue; const al = Math.min(ss(seg(t, a, a + .25)), 1 - ss(seg(t, b - .25, b))); L.forEach((s, i) => text(s, 960, 1012 - (L.length - 1 - i) * 72, 50, { a: al, op: .92 })); }
+  for (const [a, b, L] of SUBS) { if (t < a || t > b) continue; const al = Math.min(ss(seg(t, a, a + .25)), 1 - ss(seg(t, b - .25, b))); L.forEach((s, i) => text(s, a < 4 ? 730 : 960, 1012 - (L.length - 1 - i) * 72, 50, { a: al, op: .92 })); }
 }
 
 // ---- frame ------------------------------------------------------------------
@@ -212,7 +212,7 @@ window.render = t => {
   subs(t);
 };
 window.TEXTS = t => { const o = [], add = (id, text, a, b) => { if (t >= a && t < b) o.push({ id, text, x0: 300, y0: 100, x1: 1600, y1: 900 }); };
-  add('n1', 'قطرة كل ثانية', 6.5, 11.8); add('n2', 'أكثر من 11 ألف لتر في السنة', 9.4, 11.8); add('n3', 'مياه جوفية', 14.1, 16.8); add('ti', 'احفظ القطرة', 26.5, 30); return o; };
+  add('n1', 'قطرة كل ثانية', 6.5, 11.8); add('n2', 'أكثر من 11 ألف لتر في السنة', 8.7, 11.8); add('n3', 'مياه جوفية', 14.1, 16.8); add('ti', 'احفظ القطرة', 26.5, 30); return o; };
 
 (async () => {
   await Promise.all(['400 50px Amiri', '700 50px Amiri', '400 50px Ruqaa', '700 50px Ruqaa'].map(f => document.fonts.load(f, 'قطرة 11')));

@@ -2,3 +2,6 @@ engine.js, paper.py: from Lemo-Opuscar by Lemomo (LemoLab), MIT License (text in
   https://github.com/lemomo-ai/lemo-opuscar (styles/watercolor/demo)
 Amiri: SIL Open Font License 1.1 (fonts/Amiri-OFL.txt), https://github.com/google/fonts/tree/main/ofl/amiri
 Aref Ruqaa: SIL Open Font License 1.1 (fonts/ArefRuqaa-OFL.txt), https://github.com/google/fonts/tree/main/ofl/arefruqaa
+Narration: Microsoft Edge TTS, voice ar-SA-HamedNeural (online service, through edge-tts). Not openly licensed: Microsoft's terms apply.
+Music and sound effects: original, synthesised by mix.py (helpers from Lemo-Opuscar core/audio/sfx.py, MIT)
+Figure of 11,000 litres a year: US EPA WaterSense (see FACTS.md)
