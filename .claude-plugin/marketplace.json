@@ -1,0 +1,17 @@
+{
+  "name": "lemo-opuscar-plugin-marketplace",
+  "owner": {
+    "name": "abdulmajedmz26-create",
+    "url": "https://github.com/abdulmajedmz26-create"
+  },
+  "metadata": {
+    "description": "Unofficial copy of the Lemo-Opuscar film plugin by Lemomo (LemoLab)."
+  },
+  "plugins": [
+    {
+      "name": "lemo-opuscar",
+      "source": "./plugins/lemo-opuscar",
+      "description": "Make a film in one of the library's code-rendered styles: your agent directs, draws, scores and mixes it."
+    }
+  ]
+}

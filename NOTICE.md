@@ -1,6 +1,6 @@
 # Notice
 
-`lemo-opuscar.plugin` is an unmodified package of the Claude Code plugin from
+`plugins/lemo-opuscar/` and `lemo-opuscar.plugin` are unmodified copies of the Claude Code plugin from
 **Lemo-Opuscar by Lemomo (LemoLab)**: https://github.com/lemomo-ai/lemo-opuscar
 (commit `439b98a`, folder `plugin/`).
 
